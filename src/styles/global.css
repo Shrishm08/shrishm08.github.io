@@ -5,6 +5,8 @@
   font-family:var(--sans); color:var(--ink); background:var(--paper);
   -webkit-font-smoothing:antialiased; font-synthesis:none;
 }
+/* Keep the inherited text scale in step with the interface scale. */
+html { font-size:80%; }
 * { box-sizing:border-box; }
 html,body { width:100%; height:100%; margin:0; overflow:hidden; }
 body { min-width:320px; background:var(--paper); }
@@ -410,3 +412,7 @@ body:has(.visual-item,.deck-viewer,.mix-single,.alter-album,.logo-wall) .site-he
 }
 
 .alter-magazine-page > .page-content { gap:0; }
+
+
+/* Scale the editorial frame with its contents; keep the viewport background full bleed. */
+.page-frame,.resume-document { width:80%; margin-inline:auto; }
