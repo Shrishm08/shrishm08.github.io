@@ -416,5 +416,6 @@ body:has(.visual-item,.deck-viewer,.mix-single,.alter-album,.logo-wall) .site-he
 
 /* Scale the editorial frame with its contents; keep the viewport background full bleed. */
 .page-frame,.resume-document { width:80%; margin-inline:auto; }
+body.home { zoom:1.25; }
 .page-frame.alter-magazine-page { zoom:1.25; }
 
