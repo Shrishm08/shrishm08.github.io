@@ -117,9 +117,8 @@ body::after { content:''; position:fixed; inset:0; background:url('/grain.svg') 
 }
 @media(max-width:600px) {
   .hero-scene { width:98vw; top:43%; }
-  .hero-name span { top:65%; }
-  .hero-name span:first-child { left:4%; }
-  .hero-name span:last-child { right:4%; top:71%; }
+  .hero-name { inset:auto 4%; top:68%; transform:translateY(-50%); display:flex; justify-content:center; gap:.18em; font-size:clamp(36px,10.5vw,66px); white-space:nowrap; }
+  .hero-name span, .hero-name span:first-child, .hero-name span:last-child { position:static; transform:none; }
   .hero-copy { top:79%; }
   .hero-copy p { margin-bottom:5px; }
   .hero-copy .eyebrow { font-size:9px; }
