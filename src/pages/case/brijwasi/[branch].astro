@@ -1,0 +1,27 @@
+---
+import { withBase } from "../../../lib/paths";
+import Shell from '../../../layouts/Shell.astro';
+import Paged from '../../../components/Paged.astro';
+import VisualSequence from '../../../components/VisualSequence.astro';
+import PerformanceVisuals from '../../../components/PerformanceVisuals.astro';
+import { holiVisuals, patakasVisuals } from '../../../visuals';
+import { projects } from '../../../portfolio';
+export function getStaticPaths() {
+  const branches=[
+    {slug:'holi',title:'Brijwasi ki Holi',copy:projects[2].sections[0][1]},
+    {slug:'patakas',title:'The Brijwasi Patakas',copy:projects[2].sections[1][1]},
+    {slug:'performance',title:'Performance Marketing Creatives',copy:projects[2].sections[2][1]}
+  ];
+  return branches.map(branch=>({params:{branch:branch.slug},props:{branch}}));
+}
+const {branch}=Astro.props;
+---
+<Shell title={branch.title}>
+  <Paged title={branch.title} eyebrow="Brijwasi KC: The Festive Trinity" className="case-page">
+    <section class="slide editorial-slide"><p>{branch.copy}</p></section>
+    {branch.slug==='holi' && <VisualSequence items={holiVisuals} label={branch.title} />}
+    {branch.slug==='patakas' && <VisualSequence items={patakasVisuals} label={branch.title} />}
+    {branch.slug==='performance' && <PerformanceVisuals />}
+    <a class="text-button" href={withBase("/case/brijwasi/")}>← Brijwasi KC</a>
+  </Paged>
+</Shell>

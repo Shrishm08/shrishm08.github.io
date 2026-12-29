@@ -1,0 +1,42 @@
+---
+import type { VisualImage } from '../visuals';
+const {pages,title,framed=false} = Astro.props as {pages:(VisualImage|undefined)[]; title:string; framed?:boolean};
+---
+{pages.length===1 ? (pages[0] ?
+  <div class:list={[framed && "mix-media-frame"]}><img class="mix-single" src={pages[0].src} width={pages[0].width} height={pages[0].height} alt={title} loading="lazy" /></div> :
+  <p>Missing asset: {title}</p>
+) : <div class="deck-viewer" tabindex="0" role="region" aria-label={title+' deck viewer'}>
+  <div class:list={["deck-page",framed && "mix-media-frame"]}>
+    {pages.map((page,i)=>page ?
+      <img src={page.src} width={page.width} height={page.height} alt={title+' · page '+(i+1)} loading="lazy" hidden={i!==0} /> :
+      <p hidden={i!==0}>Missing asset: {title} page {i+1}</p>)}
+  </div>
+  <div class="deck-controls">
+    <button type="button" data-deck-prev aria-label="Previous page">←</button>
+    <span data-deck-count aria-live="polite">1 / {pages.length}</span>
+    <button type="button" data-deck-next aria-label="Next page">→</button>
+  </div>
+</div>}
+<script>
+  document.querySelectorAll<HTMLElement>('.deck-viewer').forEach(deck=>{
+    const pages=Array.from(deck.querySelectorAll<HTMLElement>('.deck-page > *'));
+    const prev=deck.querySelector<HTMLButtonElement>('[data-deck-prev]')!;
+    const next=deck.querySelector<HTMLButtonElement>('[data-deck-next]')!;
+    const count=deck.querySelector<HTMLElement>('[data-deck-count]')!;
+    let index=0;
+    function show(n:number) {
+      index=Math.max(0,Math.min(pages.length-1,n));
+      pages.forEach((page,i)=>{page.hidden=i!==index;});
+      count.textContent=(index+1)+' / '+pages.length;
+      prev.disabled=index===0; next.disabled=index===pages.length-1;
+    }
+    prev.addEventListener('click',()=>show(index-1));
+    next.addEventListener('click',()=>show(index+1));
+    deck.addEventListener('keydown',event=>{
+      if(event.key==='ArrowLeft' || event.key==='ArrowRight') {
+        event.preventDefault(); event.stopPropagation(); show(index+(event.key==='ArrowRight'?1:-1));
+      }
+    });
+    show(0);
+  });
+</script>

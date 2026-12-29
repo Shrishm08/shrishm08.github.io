@@ -1,0 +1,63 @@
+<dialog class="visual-dialog" aria-label="Expanded visual">
+  <div class="viewer-toolbar">
+    <span class="viewer-title"></span>
+    <span class="viewer-count" aria-live="polite"></span>
+    <button type="button" class="viewer-close" aria-label="Close viewer">✕</button>
+  </div>
+  <div class="viewer-track" tabindex="0" aria-label="Visual slides"></div>
+  <div class="viewer-controls">
+    <button type="button" class="viewer-prev" aria-label="Previous slide">←</button>
+    <button type="button" class="viewer-next" aria-label="Next slide">→</button>
+  </div>
+</dialog>
+<script>
+  const dialog=document.querySelector<HTMLDialogElement>('.visual-dialog');
+  if (dialog) {
+    const track=dialog.querySelector<HTMLElement>('.viewer-track')!;
+    const count=dialog.querySelector<HTMLElement>('.viewer-count')!;
+    const title=dialog.querySelector<HTMLElement>('.viewer-title')!;
+    const prev=dialog.querySelector<HTMLButtonElement>('.viewer-prev')!;
+    const next=dialog.querySelector<HTMLButtonElement>('.viewer-next')!;
+    const controls=dialog.querySelector<HTMLElement>('.viewer-controls')!;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let index=0, length=0;
+    function update() {
+      const width=track.clientWidth;
+      index=width?Math.max(0,Math.min(length-1,Math.round(track.scrollLeft/width))):0;
+      count.textContent=(index+1)+' / '+length;
+      prev.disabled=index===0; next.disabled=index>=length-1;
+    }
+    function go(n:number) {
+      track.scrollTo({left:Math.max(0,Math.min(length-1,n))*track.clientWidth,behavior:reduced.matches?'instant':'smooth'});
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-visual]').forEach(button=>button.addEventListener('click',()=>{
+      const data=JSON.parse(button.dataset.visual || '{}');
+      const images=data.images || [];
+      track.replaceChildren(); title.textContent=data.label; length=images.length; index=0;
+      images.forEach((image:any,i:number)=>{
+        const slide=document.createElement('div'); slide.className='viewer-slide';
+        if (image) {
+          const img=document.createElement('img'); img.src=image.src; img.alt=data.label+' · '+(i+1);
+          img.width=image.width; img.height=image.height; img.loading='lazy'; slide.append(img);
+        } else {
+          slide.textContent='Missing asset: '+(data.missing?.join(', ') || 'slide '+(i+1));
+        }
+        track.append(slide);
+      });
+      controls.hidden=length<2; count.hidden=length<2;
+      dialog.showModal(); track.scrollLeft=0; update();
+    }));
+    track.addEventListener('scroll',update,{passive:true});
+    prev.addEventListener('click',()=>go(index-1));
+    next.addEventListener('click',()=>go(index+1));
+    dialog.querySelector('.viewer-close')?.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{if(event.target===dialog) dialog.close();});
+    dialog.addEventListener('keydown',event=>{
+      if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+        event.preventDefault(); go(index+(event.key==='ArrowRight'?1:-1));
+      }
+    });
+    dialog.addEventListener('close',()=>track.replaceChildren());
+    window.addEventListener('resize',()=>{if(dialog.open) {track.scrollLeft=index*track.clientWidth; update();}});
+  }
+</script>

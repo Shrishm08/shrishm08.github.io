@@ -1,0 +1,58 @@
+---
+import type { VisualImage } from '../visuals';
+const {logos}=Astro.props as {logos:{name:string;image:VisualImage|undefined}[]};
+---
+<div class="logo-tv-wrap">
+  <button type="button" class="logo-tv" aria-label="Pause brand logo television" aria-pressed="false">
+    <svg viewBox="0 0 360 245" aria-hidden="true" class="tv-cabinet">
+      <defs>
+        <linearGradient id="tv-metal" x2=".7" y2="1">
+          <stop stop-color="#faf9f5"/><stop offset=".32" stop-color="#c2c3c5"/>
+          <stop offset=".58" stop-color="#ececee"/><stop offset="1" stop-color="#93959a"/>
+        </linearGradient>
+        <pattern id="tv-grille" width="4" height="4" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="#595a60"/>
+        </pattern>
+      </defs>
+      <path d="M15 225 L345 225 337 236 25 236Z" fill="#77787c"/>
+      <rect x="5" y="5" width="350" height="222" rx="10" fill="url(#tv-metal)" stroke="#77787c" stroke-width="2"/>
+      <rect x="14" y="28" width="28" height="153" rx="3" fill="url(#tv-grille)"/>
+      <rect x="318" y="28" width="28" height="153" rx="3" fill="url(#tv-grille)"/>
+      <rect x="46" y="22" width="268" height="174" rx="17" fill="#303034" stroke="#929399" stroke-width="4"/>
+      <path d="M18 205 H342" stroke="#939499"/>
+      <rect x="113" y="210" width="14" height="7" rx="2" fill="#77787c"/>
+      <g fill="#626369"><circle cx="147" cy="214" r="3"/><circle cx="160" cy="214" r="3"/><circle cx="173" cy="214" r="3"/></g>
+      <circle cx="303" cy="213" r="5" fill="#77787c" stroke="#f1f1f1"/>
+    </svg>
+    <span class="tv-screen" aria-hidden="true">
+      {logos.map((logo,i)=>logo.image && <img src={logo.image.src} width={logo.image.width} height={logo.image.height}
+        alt="" class:list={[i===0 && 'is-active']} loading="lazy" />)}
+    </span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.logo-tv').forEach(tv=>{
+    const images=Array.from(tv.querySelectorAll('img'));
+    if(!images.length) return;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index=0, paused=false, hovered=false, focused=false;
+    function advance(){
+      if(paused || hovered || focused || reduced.matches || document.hidden) return;
+      images[index].classList.remove('is-active');
+      index=(index+1)%images.length;
+      images[index].classList.add('is-active');
+      tv.classList.add('is-switching');
+      window.setTimeout(()=>tv.classList.remove('is-switching'),90);
+    }
+    tv.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse') hovered=true;});
+    tv.addEventListener('pointerleave',()=>{hovered=false;});
+    tv.addEventListener('focus',()=>{focused=tv.matches(':focus-visible');});
+    tv.addEventListener('blur',()=>{focused=false;});
+    tv.addEventListener('click',()=>{
+      paused=!paused;
+      tv.setAttribute('aria-pressed',String(paused));
+      tv.setAttribute('aria-label',paused?'Resume brand logo television':'Pause brand logo television');
+    });
+    window.setInterval(advance,1200);
+  });
+</script>

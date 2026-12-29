@@ -1,0 +1,9 @@
+---
+import { withBase } from "../lib/paths";
+const { title, eyebrow = 'Shrishti Mishra', className = '' } = Astro.props;
+---
+<main id="main" class:list={['page-frame',className]}>
+  <div class="page-heading"><span class="eyebrow">{eyebrow}</span><h1>{title}<span class="period">.</span></h1></div>
+  <div class="page-content"><slot /></div>
+  <a class="eyebrow home-return" href={withBase("/")}>← Home</a>
+</main>

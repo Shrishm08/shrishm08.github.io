@@ -1,0 +1,58 @@
+---
+import { withBase } from "../lib/paths";
+import { projects } from '../portfolio';
+import { holiVisuals, patakasVisuals, performanceBranches } from '../visuals';
+import VisualSequence from './VisualSequence.astro';
+const project=projects.find(p=>p.slug==='brijwasi')!;
+const branches=[
+  {id:'raksha-bandhan',number:'03.1',...performanceBranches[0]},
+  {id:'ganesh-chaturthi',number:'03.2',...performanceBranches[1]},
+  {id:'diwali',number:'03.3',...performanceBranches[2]}
+];
+---
+<div class="brij-case" id="brij-index">
+  <section class="brij-section" id="holi" data-brij-section>
+    <h2>01 Brijwasi ki Holi</h2><p class="brij-role">4 videos · scripting and shoot direction</p>
+    <p>{project.title}</p><p>{project.sections[0][1]}</p>
+    <VisualSequence items={holiVisuals} label="Brijwasi ki Holi" />
+    <div class="asset-links">{project.links.slice(0,4).map(([label,url])=><a class="text-button" href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+    <a class="text-button" href={withBase("/case/brijwasi/holi/")}>Brijwasi ki Holi ↗</a>
+  </section>
+  <section class="brij-section" id="patakas" data-brij-section>
+    <h2>02 The Brijwasi Patakas</h2><p class="brij-role">Assisted direction, and roll-out</p>
+    <p>{project.sections[1][1]}</p>
+    <VisualSequence items={patakasVisuals} label="The Brijwasi Patakas" />
+    <a class="text-button" href={withBase("/case/brijwasi/patakas/")}>The Brijwasi Patakas ↗</a>
+  </section>
+  <section class="brij-section" id="performance" data-brij-section>
+    <h2>03 Performance Marketing Creatives</h2>
+    <p>{project.sections[2][1]}</p>
+    {branches.map(b=><section class="brij-branch" id={b.id} data-brij-section>
+      <h3>{b.number} {b.title}</h3>
+      <VisualSequence items={b.items} label={b.title+' creatives'} />
+    </section>)}
+    <a class="text-button" href={withBase("/case/brijwasi/performance/")}>Performance Marketing Creatives ↗</a>
+  </section>
+</div>
+<style>
+  .brij-case { min-width:0; display:grid; gap:clamp(30px,5vw,80px); }
+  .brij-index { display:grid; gap:10px; padding:16px 0; border-block:1px solid #29292c40; font:14px/1.5 var(--sans); }
+  .brij-index a,.brij-back { color:var(--ink); text-decoration:none; }
+  .brij-index a:hover,.brij-index a[aria-current],.brij-back:hover { color:var(--red); }
+  .brij-index span,.brij-role,.brij-back { font-family:var(--mono); }
+  .brij-index span { color:var(--red); margin-right:6px; }
+  .brij-subindex { display:grid; gap:5px; margin:8px 0 0 22px; }
+  .brij-section,.brij-branch { min-width:0; scroll-margin-top:90px; }
+  .brij-section { display:grid; gap:12px; border-top:1px solid #29292c30; padding-top:18px; }
+  .brij-section h2,.brij-section p,.brij-branch h3 { margin:0; }
+  .brij-role { font-size:12px; color:var(--blue); }
+  .brij-branch { display:grid; gap:10px; margin-top:18px; }
+  .brij-branch h3 { font:400 clamp(22px,2.3vw,36px)/1.1 var(--sans); }
+  .brij-back { justify-self:start; font-size:12px; }
+  .brij-case :global(.visual-strip > .visual-item) { flex-basis:min(72vw,440px); }
+  @media(max-width:760px) {
+    .brij-case :global(.visual-strip > .visual-item) { flex-basis:84%; }
+    .brij-index { font-size:13px; }
+  }
+</style>
+

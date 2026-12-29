@@ -1,0 +1,22 @@
+---
+import type { Visual } from '../visuals';
+const { visual, label = 'Campaign visual', eager = false } = Astro.props as {visual:Visual; label?:string; eager?:boolean};
+const {image,kind,href,slides,caption,missing} = visual;
+const count=slides?.length || 1;
+const viewerData=JSON.stringify({label,images:kind==='carousel'?slides:[image],missing});
+---
+<figure class="visual-item">
+  {kind==='drive' ? <div class="drive-player">
+    <iframe src={'https://drive.google.com/file/d/'+visual.driveId+'/preview'} title={caption || label}
+      loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div> : image ? (
+    kind==='post' || kind==='video' ? <a class="visual-media" href={href} target="_blank" rel="noreferrer" aria-label={label+', open on Instagram in a new tab'}>
+      <img src={image.src} width={image.width} height={image.height} alt={label} loading={eager?'eager':'lazy'} decoding="async" />
+      {kind==='video' && <span class="media-pill">▶ Watch reel</span>}
+    </a> : <button type="button" class="visual-media" data-visual={viewerData} aria-label={label+': '+(kind==='carousel'?'expand slides':'enlarge image')}>
+      <img src={image.src} width={image.width} height={image.height} alt={label} loading={eager?'eager':'lazy'} decoding="async" />
+      {kind==='carousel' && <span class="media-pill">▦ {count} slides · tap to expand</span>}
+    </button>
+  ) : <p class="missing-visual">Missing asset: {missing?.join(', ') || label}</p>}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

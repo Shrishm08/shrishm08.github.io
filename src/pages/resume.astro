@@ -1,0 +1,114 @@
+---
+import { withBase } from "../lib/paths";
+import Shell from '../layouts/Shell.astro';
+const sections = [
+  { id:'profile', title:'Profile' },
+  { id:'experience', title:'Work experience' },
+  { id:'leadership', title:'Leadership & projects' },
+  { id:'skills', title:'Skills' },
+  { id:'education', title:'Education' }
+];
+const experience = [
+  { role:"Founder's Office", company:'Brijwasi KC: Brand & Marketing', date:'2026', points:[
+    'Worked directly with the founder across brand strategy, marketing, creative execution, performance marketing, retail operations and customer experience.',
+    'Directed and scripted Brijwasi ki Holi end to end across four videos, from campaign launch to closing loop.',
+    'Creatively directed Patakas, the Diwali campaign, including founder-led IPs and scripting.',
+    'Strategised and designed Meta ad creatives for Raksha Bandhan, Ganpati and Diwali end to end. Ganpati and Diwali met KPI and broke even.',
+    'Assisted and creatively directed shoots, scripted founder-led content, and developed visual merchandising, decks and campaign assets.'
+  ]},
+  { role:'Communications Executive', company:'The Aam Agency', date:'Aug-Dec 2025', points:[
+    'Managed end-to-end communication and coordination across 9+ brands in wellness, F&B and lifestyle.',
+    'Served as primary client liaison across strategy, content, editing and design teams, maintaining brand tone and voice consistency.',
+    'Planned and executed 150+ digital assets through calendars and decks, including campaigns, reels, carousels and story sequences.',
+    'Oversaw 50+ influencer and PR collaborations, from scouting and briefing to post-approval.',
+    'Directed and supervised product shoots and communication deliverables.',
+    'Built growth reports, data sheets and quarterly growth trends.'
+  ]},
+  { role:'Brand & Content Strategist', company:'Eternart', date:'Feb-May 2025', points:[
+    'Increased monthly reach from 20K to 110K+ views within 90 days through targeted content strategy and execution.',
+    'Developed and directed 50+ creative assets, including campaign scripts, carousels and reels.',
+    'Managed 15+ influencer collaborations for UGC and lifestyle campaigns.',
+    'Led content planning for 3 offline pop-ups, driving a 20% rise in on-ground sales.',
+    'Drove consistency and positioning across social platforms as Content Lead, Strategist and Creative Director.'
+  ]},
+  { role:'Sales Intern & Social Media Manager', company:'Veni’licious', date:'Jul-Dec 2024', points:[
+    'Supported sales strategies, customer engagement initiatives and menu trials.',
+    'Boosted social visibility by 32% and incoming traffic by 333%, resulting in a 35-40% increase in revenue.'
+  ]}
+];
+const leadership = [
+  { role:'Team Leader', company:'AYUDH', date:'2022-2023', points:[
+    'Established a new Mumbai team and led 3 community projects directly impacting 800+ people.',
+    'Expanded the team by 95%, achieving a reach of over 2,000 people through social initiatives.'
+  ]},
+  { role:'Creative & sales work', company:'Projects and activities', date:'', points:[
+    'Built a brand from scratch, designing 25+ creative assets across logos, prints and promotions while managing finances, pricing and marketing budgets.',
+    'Sales personnel at AYC for Resa, Project Tete-e-Tete for Eternart and Anomalie, Delux Thali for Eternart (×2), Gaysi for Anomalie, Lil Flea for Love Viana (×3) and Weekend Window for Love Viana.',
+    'Cultural Forum Head (2 years), event anchor, district-level chess player, Rotaract Club of Jai Hind GB member, RMUN verbal mentions, debate winner and college fashion walk team member.'
+  ]}
+];
+const skills = [
+  ['Professional','Branding, graphic design, social media strategy, digital marketing (certified), project management (Google certification ongoing)'],
+  ['Soft skills','Public speaking, leadership, team building, critical thinking, cultural awareness'],
+  ['Languages','English and Hindi · Fluent'],
+  ['Personal interests','Swimming, fitness, modelling']
+];
+---
+<Shell title="Resume">
+  <main id="main" class="resume-document">
+    <div class="resume-intro">
+      <h1>résumé<span class="period">.</span></h1>
+      <nav class="resume-anchors" aria-label="Resume sections">
+        {sections.map(section=><a href={'#'+section.id}>{section.title}</a>)}
+      </nav>
+    </div>
+    <section id="profile" class="resume-section">
+      <h2>Profile</h2>
+      <div class="resume-profile">
+        <p>Entrepreneurially driven and committed to continuous growth through professional certifications in digital marketing, communications and project management.</p>
+        <p>Passionate about creative strategy, brand storytelling and building meaningful digital identities. Eager to contribute to dynamic environments while advancing both personal and organizational success.</p>
+        <a class="text-button" href={withBase("/shrishti-resume.pdf")} download>Download full CV ↓</a>
+      </div>
+    </section>
+    <section id="experience" class="resume-section">
+      <h2>Work experience</h2>
+      <div class="resume-entries">
+        {experience.map(entry=><article class="resume-entry">
+          <div><h3>{entry.company}</h3><p>{entry.role}</p><span class="eyebrow">{entry.date}</span></div>
+          <ul>{entry.points.map(point=><li>{point}</li>)}</ul>
+        </article>)}
+      </div>
+    </section>
+    <section id="leadership" class="resume-section">
+      <h2>Leadership &amp; projects</h2>
+      <div class="resume-entries">
+        {leadership.map(entry=><article class="resume-entry">
+          <div><h3>{entry.company}</h3><p>{entry.role}</p><span class="eyebrow">{entry.date}</span></div>
+          <ul>{entry.points.map(point=><li>{point}</li>)}</ul>
+        </article>)}
+      </div>
+    </section>
+    <section id="skills" class="resume-section">
+      <h2>Skills</h2>
+      <div class="resume-entries">{skills.map(([label,copy])=><article class="resume-entry">
+        <h3>{label}</h3><p>{copy}</p>
+      </article>)}</div>
+    </section>
+    <section id="education" class="resume-section">
+      <h2>Education</h2>
+      <div class="resume-entries">
+        <article class="resume-entry"><div><h3>Jai Hind College, Mumbai</h3><span class="eyebrow">2024-2027</span></div><p>Bachelor of Commerce (B.Com)</p></article>
+        <article class="resume-entry"><div><h3>K. J. Somaiya College of Arts and Commerce</h3><span class="eyebrow">2023-2024</span></div><p>Senior Secondary, Commerce · 86.17%</p></article>
+      </div>
+    </section>
+    <footer id="resume-contact" class="resume-contact-strip">
+      <span class="eyebrow">Find me</span>
+      <a href="mailto:mshrishti0809@gmail.com">mshrishti0809@gmail.com</a>
+      <a href="tel:+919324179530">+91 93241 79530</a>
+      <a href="https://www.linkedin.com/in/shrishti-mishra-290577340" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/shrishm_/" target="_blank" rel="noreferrer">@shrishm_ ↗</a>
+      <span>Nerul, Navi Mumbai</span>
+    </footer>
+    <a class="eyebrow home-return" href={withBase("/")}>← Home</a>
+  </main>
+</Shell>

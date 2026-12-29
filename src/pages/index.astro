@@ -1,0 +1,38 @@
+---
+import { withBase } from "../lib/paths";
+import Shell from '../layouts/Shell.astro';
+---
+<Shell home>
+  <main id="main" class="home-hero">
+    <div class="presence" aria-hidden="true">ARCHIVE</div>
+    <div class="hero-scene" aria-label="Interactive minifigure on a pink couch">
+      <span class="scene-imprint eyebrow" aria-hidden="true">SM / Portfolio</span>
+      <span class="scene-index eyebrow" aria-hidden="true">Interactive portrait · Click on the pink couch</span>
+      <div class="orbit-images"><img class="orbit-base" src={withBase("/toy-hero.png")} alt="A minifigure working on a pink laptop on a bubble couch" /></div>
+      <a class="scene-hit couch-target" href={withBase("/work/")} aria-label="Explore work"><span class="scene-label">Work ↗</span></a>
+      <a class="scene-hit head-target" href={withBase("/alter-ego/")} aria-label="Explore Alter Ego">
+        <span class="face-preview" aria-hidden="true"><img src={withBase("/about-portrait.jpeg")} alt="" /><span>Alter Ego ↗</span></span>
+      </a>
+      <a class="scene-hit chilli-target" href={withBase("/case/layrd/")} aria-label="Layr’d"><span class="scene-label">Layr’d ↗</span></a>
+      <a class="scene-hit eternart-target" href={withBase("/case/eternart/")} aria-label="Eternart"><span class="scene-label">Eternart ↗</span></a>
+      <a class="scene-hit mithai-target" href={withBase("/case/brijwasi/")} aria-label="Brijwasi"><span class="scene-label">Brijwasi ↗</span></a>
+    </div>
+    <h1 class="hero-name"><span>Shrishti</span><span>Mishra</span></h1>
+    <div class="hero-copy">
+      <p>Brand and content, with presence.</p>
+      <button class="text-button" data-open-dialog="intro">Read introduction ↗</button>
+      <span class="eyebrow">Mumbai · Brand &amp; Content Strategist</span>
+    </div>
+    <dialog id="intro" class="copy-dialog">
+      <button class="dialog-close" aria-label="Close introduction">×</button>
+      <h2>Brand and content, with presence.</h2>
+      <p>Strategy underneath, personality on top.</p>
+      <p>I mine founders' brains for the story they haven't told properly yet, then turn it into launches, campaigns and content people actually feel.</p>
+      <p>I don't observe culture from a desk. I live in it, learn from it, and bring it back to the work with care.</p>
+      <p>What you aren't changing, you're choosing. I help brands choose intentionally.</p>
+    </dialog>
+    <div class="home-caption eyebrow"><img src={withBase("/star.svg")} alt="" /> Brand &amp; content · Strategy underneath, personality on top</div>
+    <div class="home-colophon eyebrow"><a href="https://www.linkedin.com/in/shrishti-mishra-290577340" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+  </main>
+  <script>import '../scripts/toy';</script>
+</Shell>

@@ -1,0 +1,12 @@
+---
+import VisualSequence from './VisualSequence.astro';
+import { performanceBranches } from '../visuals';
+const {branch} = Astro.props as {branch?:string};
+const branches=branch?performanceBranches.filter(item=>item.title===branch):performanceBranches;
+---
+<div class="performance-branches">
+  {branches.map(item=><section class="performance-branch">
+    <h3>{item.title}</h3>
+    <VisualSequence items={item.items} label={item.title+' creatives'} />
+  </section>)}
+</div>

@@ -1,0 +1,96 @@
+---
+import type { album as Album } from '../visuals';
+const {album}=Astro.props as {album:typeof Album};
+const spreads=[[0],[1,2],[3,4],[5,6,7],[8,9]];
+---
+<div class="alter-magazine" data-album>
+  {spreads.map((spread,spreadIndex)=><section class:list={['magazine-spread',spread.length===1?'spread-solo':spread.length===2?'spread-pair':'spread-trio',spreadIndex===2 && 'spread-pair-reverse']} aria-label={'Album spread '+(spreadIndex+1)}>
+    {spread.map(i=>{
+      const {caption,image,href}=album[i];
+      return <figure class="magazine-tile" data-album-item style={'--ratio:'+(image?image.width/image.height:1)}>
+        {image && <button type="button" class="magazine-image" data-album-index={i} aria-label={'Expand '+caption}>
+          <img src={image.src} width={image.width} height={image.height} alt={caption} loading={i===0?'eager':'lazy'} />
+        </button>}
+        <figcaption>{href ? <a href={href} target="_blank" rel="noreferrer">{caption}</a> : caption}</figcaption>
+      </figure>;
+    })}
+  </section>)}
+  <p class="mosaic-note">Kal Ke Crorepati, Jio Hotstar: walked for Galli investor pitch. <a class="text-button" href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDQxOTg1MTY3NTk5Mjk5?story_media_id=3838716693611058900" target="_blank" rel="noreferrer">Spot me in Ep 1, last pitch :3 ↗</a></p>
+  <dialog class="album-dialog" aria-label="Expanded album picture">
+    <button class="viewer-close" type="button" data-album-close aria-label="Close expanded picture">✕</button>
+    <img class="album-dialog-image" alt="" />
+    <p class="album-dialog-caption" aria-live="polite"></p>
+    <div class="viewer-controls">
+      <button type="button" data-album-prev aria-label="Previous picture">←</button>
+      <span data-album-count></span>
+      <button type="button" data-album-next aria-label="Next picture">→</button>
+    </div>
+  </dialog>
+</div>
+<style>
+  .alter-magazine { width:100%; min-width:0; }
+  .magazine-spread {
+    min-height:calc(100svh - 115px); display:flex; align-items:center; justify-content:center;
+    gap:clamp(14px,2.5vw,40px); padding:12px 0 24px; box-sizing:border-box;
+  }
+  .magazine-tile { min-width:0; margin:0; }
+  .spread-solo .magazine-tile { width:min(82%,calc(80svh * var(--ratio))); }
+  .spread-pair .magazine-tile { width:min(40%,calc(76svh * var(--ratio))); }
+  .spread-pair .magazine-tile:nth-child(2) { width:min(50%,calc(80svh * var(--ratio))); }
+  .spread-pair-reverse .magazine-tile { width:min(50%,calc(80svh * var(--ratio))); }
+  .spread-pair-reverse .magazine-tile:nth-child(2) { width:min(36%,calc(70svh * var(--ratio))); }
+  .spread-trio .magazine-tile { width:min(30%,calc(72svh * var(--ratio))); }
+  .spread-trio .magazine-tile:nth-child(2) { transform:translateY(3%); }
+  .magazine-image { display:block; width:100%; border:0; padding:0; background:none; cursor:zoom-in; }
+  .magazine-image img { display:block; width:100%; height:auto; object-fit:contain; }
+  .magazine-tile figcaption { margin-top:8px; font:12px/1.35 var(--sans); }
+  .magazine-tile figcaption a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .magazine-tile figcaption a:hover { color:var(--red); }
+  .mosaic-note { margin:12px 0 0; }
+  @media(max-width:760px) {
+    .magazine-spread { min-height:0; padding:22px 0 28px; gap:12px; align-items:center; }
+    .spread-solo .magazine-tile { width:100%; }
+    .spread-pair .magazine-tile,.spread-pair .magazine-tile:nth-child(2),.spread-pair-reverse .magazine-tile,.spread-pair-reverse .magazine-tile:nth-child(2) { width:48%; }
+    .spread-trio { flex-wrap:wrap; }
+    .spread-trio .magazine-tile { width:46%; }
+    .magazine-tile figcaption { font-size:12px; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-album]').forEach(root=>{
+    const items=Array.from(root.querySelectorAll<HTMLElement>('[data-album-item]'));
+    const dialog=root.querySelector<HTMLDialogElement>('.album-dialog')!;
+    const image=dialog.querySelector<HTMLImageElement>('img')!;
+    const caption=dialog.querySelector<HTMLElement>('.album-dialog-caption')!;
+    const count=dialog.querySelector<HTMLElement>('[data-album-count]')!;
+    const prev=dialog.querySelector<HTMLButtonElement>('[data-album-prev]')!;
+    const next=dialog.querySelector<HTMLButtonElement>('[data-album-next]')!;
+    let index=0, opener:HTMLButtonElement|null=null;
+    function show(n:number){
+      index=Math.max(0,Math.min(items.length-1,n));
+      const source=items[index].querySelector<HTMLImageElement>('img');
+      if(!source) return;
+      image.src=source.currentSrc || source.src;
+      image.alt=source.alt;
+      caption.textContent=items[index].querySelector('figcaption')?.textContent || '';
+      count.textContent=(index+1)+' / '+items.length;
+      prev.disabled=index===0; next.disabled=index===items.length-1;
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-album-index]').forEach(button=>{
+      button.addEventListener('click',()=>{
+        opener=button; show(Number(button.dataset.albumIndex)); dialog.showModal();
+      });
+    });
+    prev.addEventListener('click',()=>show(index-1));
+    next.addEventListener('click',()=>show(index+1));
+    dialog.querySelector('[data-album-close]')?.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
+    dialog.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault(); show(index+(e.key==='ArrowRight'?1:-1));
+      }
+    });
+    dialog.addEventListener('close',()=>{opener?.focus();});
+  });
+</script>
+

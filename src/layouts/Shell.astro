@@ -1,0 +1,42 @@
+---
+import { withBase } from "../lib/paths";
+import '../styles/global.css';
+import VisualViewer from '../components/VisualViewer.astro';
+const { title = 'Shrishti Mishra', home = false } = Astro.props;
+const links = [
+  ['Work','/work/'], ['About','/about/'], ['Resume','/resume/'],
+  ['Alter Ego','/alter-ego/']
+];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>{title} | Shrishti Mishra</title>
+  </head>
+  <body class:list={{home}}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href={withBase("/")} aria-label="Shrishti Mishra, home" draggable="false">SM</a>
+      {home && <>
+      <div class="header-imprint eyebrow">Independent<br />Portfolio</div>
+      <a class="header-email eyebrow" href="mailto:mshrishti0809@gmail.com">mshrishti0809@gmail.com</a>
+      <a class="header-social eyebrow" href="https://www.instagram.com/shrishm_/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </>}
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><img src={withBase("/star.svg")} alt="" /> Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        {links.map(([label,href]) => <a href={withBase(href)} aria-current={path === withBase(href) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <slot />
+    <VisualViewer />
+    <script>
+      import '../scripts/brand';
+      import '../scripts/cursor';
+      import '../scripts/interface';
+    </script>
+  </body>
+</html>

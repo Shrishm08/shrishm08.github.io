@@ -1,0 +1,60 @@
+---
+import { withBase } from "../lib/paths";
+import Shell from '../layouts/Shell.astro';
+import Paged from '../components/Paged.astro';
+import { projects, mix } from '../portfolio';
+import { eternartVisuals, layrdVisuals, holiVisuals, mixVisuals, logos, album } from '../visuals';
+import VisualItem from '../components/VisualItem.astro';
+import DeckViewer from '../components/DeckViewer.astro';
+import LogoTV from '../components/LogoTV.astro';
+import AlterAlbum from '../components/AlterAlbum.astro';
+
+export function getStaticPaths() {
+  return ['work','mix','about','alter-ego'].map(page=>({params:{page},props:{page}}));
+}
+const { page } = Astro.props;
+---
+<Shell title={{work:'Work',mix:'Also in the mix',about:'About','alter-ego':'Alter Ego'}[page]}>
+  {page === 'work' && <Paged title="Work" eyebrow="02 / Case studies" className="gallery-page">
+    {projects.map((project,i)=><section class="slide gallery-slide">
+      <VisualItem visual={[eternartVisuals[0],layrdVisuals[0],holiVisuals[0]][i]} label={project.name} />
+      <div class="gallery-copy"><span class="eyebrow">{project.tags}</span><h2><a class="case-title-link" href={withBase('/case/'+project.slug+'/')}>{project.name}: {project.subtitle}</a></h2><p>{project.title}</p>
+        
+      </div>
+    </section>)}
+    <section class="mix-section" aria-labelledby="mix-heading">
+      <span class="eyebrow">Moodboarding &amp; Visual Identity</span>
+      <h2 id="mix-heading">Also in the mix</h2><p>Smaller pieces, same eye.</p>
+      <div class="mix-strip" tabindex="0" role="region" aria-label="Also in the mix, scroll horizontally">
+        {mix.map(([title,copy],i)=><article><h3>{title}</h3><p>{copy}</p>
+          <DeckViewer title={title} pages={mixVisuals[i].pages} framed />
+        </article>)}
+      </div>
+    </section>
+    <section class="brands-section" aria-label="Brand logos">
+      <LogoTV logos={logos} />
+    </section>
+  </Paged>}
+  {page === 'mix' && <Paged title="Also in the mix" eyebrow="03 / Smaller pieces, same brain">
+    {mix.map(([title,copy],i)=><section class="slide editorial-slide">
+      <span class="eyebrow">Moodboarding &amp; Visual Identity</span><h2>{title}</h2><p>{copy}</p>
+      <DeckViewer title={title} pages={mixVisuals[i].pages} />
+    </section>)}
+  </Paged>}
+  {page === 'about' && <Paged title="About" eyebrow="04 / Introduction" className="about-page">
+    <section class="slide about-slide">
+      <div class="about-photo"><img src={withBase("/about-portrait.jpeg")} alt="Shrishti Mishra in a cream jacket, monochrome" /></div>
+      <div><h2>Brand and content, with presence.</h2><p>Strategy underneath, personality on top.</p>
+      <p>I mine founders' brains for the story they haven't told properly yet, then turn it into launches, campaigns and content people actually feel.</p>
+      <p>Working since 16, still curious about every room I walk into. Strategist, creative director, scripter, model, on-ground problem solver, sometimes all before lunch.</p>
+      <p>I don't observe culture from a desk. I live in it, learn from it, and bring it back to the work with care.</p>
+      <p>What you aren't changing, you're choosing.<br />I help brands choose intentionally.</p></div>
+    </section>
+
+  </Paged>}
+  {page === 'alter-ego' && <Paged title="Alter Ego" eyebrow="06 / Presence" className="alter-magazine-page">
+    <AlterAlbum album={album} />
+  </Paged>}
+</Shell>
+
+

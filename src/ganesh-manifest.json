@@ -1,0 +1,57 @@
+{
+  "c1-ukadiche": {
+    "src": "/visuals/ganesh/c1-ukadiche.webp",
+    "width": 1000,
+    "height": 1498
+  },
+  "c1-1": {
+    "src": "/visuals/ganesh/c1-1.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c1-2": {
+    "src": "/visuals/ganesh/c1-2.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c1-3": {
+    "src": "/visuals/ganesh/c1-3.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c1-729": {
+    "src": "/visuals/ganesh/c1-729.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c2-ukadiche": {
+    "src": "/visuals/ganesh/c2-ukadiche.webp",
+    "width": 980,
+    "height": 1218
+  },
+  "c2-645": {
+    "src": "/visuals/ganesh/c2-645.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c2-671": {
+    "src": "/visuals/ganesh/c2-671.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c2-672": {
+    "src": "/visuals/ganesh/c2-672.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c2-674": {
+    "src": "/visuals/ganesh/c2-674.webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "c2-676": {
+    "src": "/visuals/ganesh/c2-676.webp",
+    "width": 1000,
+    "height": 1250
+  }
+}

@@ -1,0 +1,28 @@
+---
+import { withBase } from "../../lib/paths";
+import Shell from '../../layouts/Shell.astro';
+import Paged from '../../components/Paged.astro';
+import VisualSequence from '../../components/VisualSequence.astro';
+import BrijwasiCase from '../../components/BrijwasiCase.astro';
+import { projects } from '../../portfolio';
+import { eternartVisuals, layrdVisuals } from '../../visuals';
+export function getStaticPaths() {
+  return projects.map(project=>({params:{slug:project.slug},props:{project}}));
+}
+const { project } = Astro.props;
+const sequence=project.slug==='eternart'?eternartVisuals:layrdVisuals;
+---
+<Shell title={project.name}>
+  <Paged title={project.name+': '+project.subtitle} eyebrow={project.tags} className="case-page">
+    {project.slug==='brijwasi' ? <BrijwasiCase /> : <>
+      <section class="slide case-intro">
+        <VisualSequence items={sequence} label={project.name+' sequence'} />
+        <div><h2>{project.title}</h2><span class="eyebrow">{project.sections[0][0]}</span><p>{project.sections[0][1]}</p></div>
+      </section>
+      {project.sections.slice(1).map(([heading,copy])=><section class="slide case-copy">
+        <div><h2>{heading}</h2></div><p>{copy}</p>
+      </section>)}
+    </>}
+    <a class="text-button" href={withBase("/work/")}>← All work</a>
+  </Paged>
+</Shell>

@@ -1,0 +1,8 @@
+---
+import VisualItem from './VisualItem.astro';
+import type { Visual } from '../visuals';
+const {items,label} = Astro.props as {items:Visual[]; label:string};
+---
+<div class="visual-strip" role="region" aria-label={label} tabindex="0">
+  {items.map((visual,i)=><VisualItem visual={visual} label={label+' · '+(i+1)} />)}
+</div>
