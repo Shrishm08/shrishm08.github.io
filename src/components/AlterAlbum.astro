@@ -8,9 +8,11 @@ const spreads=[[0],[1,2],[3,4],[5,6,7],[8,9]];
     {spread.map(i=>{
       const {caption,image,href}=album[i];
       return <figure class="magazine-tile" data-album-item style={'--ratio:'+(image?image.width/image.height:1)}>
-        {image && <button type="button" class="magazine-image" data-album-index={i} aria-label={'Expand '+caption}>
+        {image && (href ? <a class="magazine-image" href={href} target="_blank" rel="noreferrer" aria-label={caption+', open original work in a new tab'}>
           <img src={image.src} width={image.width} height={image.height} alt={caption} loading={i===0?'eager':'lazy'} />
-        </button>}
+        </a> : <button type="button" class="magazine-image" data-album-index={i} aria-label={'Expand '+caption}>
+          <img src={image.src} width={image.width} height={image.height} alt={caption} loading={i===0?'eager':'lazy'} />
+        </button>) }
         <figcaption>{href ? <a href={href} target="_blank" rel="noreferrer">{caption}</a> : caption}</figcaption>
       </figure>;
     })}
@@ -42,6 +44,7 @@ const spreads=[[0],[1,2],[3,4],[5,6,7],[8,9]];
   .spread-trio .magazine-tile { width:min(30%,calc(72svh * var(--ratio))); }
   .spread-trio .magazine-tile:nth-child(2) { transform:translateY(3%); }
   .magazine-image { display:block; width:100%; border:0; padding:0; background:none; cursor:zoom-in; }
+  a.magazine-image { cursor:pointer; }
   .magazine-image img { display:block; width:100%; height:auto; object-fit:contain; }
   .magazine-tile figcaption { margin-top:8px; font:12px/1.35 var(--sans); }
   .magazine-tile figcaption a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
