@@ -436,9 +436,9 @@ body.home,body:has(.about-page) { height:100dvh; overflow:hidden; }
 .photo-pile-card { position:absolute; left:50%; top:50%; z-index:var(--pile-depth); display:block; padding:clamp(3px,.5vw,7px); aspect-ratio:var(--photo-ratio); background:var(--paper); box-shadow:0 clamp(3px,.6vw,9px) clamp(10px,1.6vw,24px) #29292c30; transition:transform 520ms cubic-bezier(.2,.7,.2,1),opacity 520ms ease; }
 .photo-pile-card img { display:block; width:100%; height:100%; object-fit:contain; user-select:none; }
 .photo-pile-card--portrait { width:min(26vw,42dvh); }
-.photo-pile-card--snow { width:min(23vw,36dvh); }
-.photo-pile-card--garden { width:min(22vw,34dvh); }
-.photo-pile-card--cat { width:min(19vw,28dvh); }
+.photo-pile-card--snow { width:min(31vw,52dvh); }
+.photo-pile-card--garden { width:min(28vw,48dvh); }
+.photo-pile-card--cat { width:min(24vw,36dvh); }
 .photo-pile-card--snow:not(.is-top) { --offset-x:3%; --offset-y:-2%; --rotation:5deg; }
 .photo-pile-card--garden:not(.is-top) { --offset-x:-5%; --offset-y:2%; --rotation:-6deg; }
 .photo-pile-card--cat:not(.is-top) { --offset-x:1%; --offset-y:4%; --rotation:8deg; }
@@ -452,9 +452,9 @@ body.home,body:has(.about-page) { height:100dvh; overflow:hidden; }
   .page-frame.about-page { padding:72px 16px 12px; }
   .about-page .about-photo-pile { height:min(44dvh,380px); }
   .photo-pile-card--portrait { width:min(54vw,23.5dvh); }
-  .photo-pile-card--snow { width:min(38vw,27dvh); }
-  .photo-pile-card--garden { width:min(37vw,26dvh); }
-  .photo-pile-card--cat { width:min(30vw,20dvh); }
+  .photo-pile-card--snow { width:min(35vw,32dvh); }
+  .photo-pile-card--garden { width:min(34vw,34dvh); }
+  .photo-pile-card--cat { width:min(29vw,26dvh); }
 }
 @media(max-width:600px) {
   .page-frame.about-page { padding:62px 16px 10px; gap:5px; }
@@ -463,9 +463,9 @@ body.home,body:has(.about-page) { height:100dvh; overflow:hidden; }
   .about-page .about-slide { grid-template-columns:1fr; align-content:center; gap:7px; }
   .about-page .about-photo-pile { height:min(40dvh,340px); }
   .photo-pile-card--portrait { width:min(74vw,25dvh); }
-  .photo-pile-card--snow { width:min(62vw,29dvh); }
-  .photo-pile-card--garden { width:min(56vw,23dvh); }
-  .photo-pile-card--cat { width:min(50vw,21dvh); }
+  .photo-pile-card--snow { width:min(68vw,30dvh); }
+  .photo-pile-card--garden { width:min(62vw,29dvh); }
+  .photo-pile-card--cat { width:min(54vw,24dvh); }
   .about-page .about-slide h2 { font-size:clamp(21px,5.8vw,26px); margin:0 0 4px; }
   .about-page .about-slide p { font-size:clamp(11px,3.1vw,13px); line-height:1.2; margin:4px 0; }
   .about-page .home-return { margin-top:4px; }
