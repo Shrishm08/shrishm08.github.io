@@ -418,4 +418,30 @@ body:has(.visual-item,.deck-viewer,.mix-single,.alter-album,.logo-wall) .site-he
 .page-frame,.resume-document { width:80%; margin-inline:auto; }
 body.home { zoom:1.25; }
 .page-frame.alter-magazine-page { zoom:1.25; }
-
+/* Home and About stay within the viewport; their full content remains visible. */
+html:has(body.home),html:has(.about-page) { height:100%; overflow:hidden; }
+body.home,body:has(.about-page) { height:100dvh; overflow:hidden; }
+.page-frame.about-page {
+  height:100dvh; min-height:0; overflow:hidden; display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  padding:clamp(78px,10vh,120px) calc(2.5vw + 150px) 14px 4vw;
+}
+.about-page .page-heading { margin-bottom:clamp(12px,2vh,24px); }
+.about-page .page-content { min-height:0; display:block; overflow:hidden; }
+.about-page .about-slide { height:100%; min-height:0; gap:clamp(18px,2.5vw,36px); }
+.about-page .about-photo { height:min(40dvh,clamp(220px,55vw,650px)); }
+.about-page .home-return { margin-top:8px; }
+@media(max-width:900px) {
+  .page-frame.about-page { padding:72px 16px 12px; }
+  .about-page .about-photo { height:min(36dvh,300px); }
+}
+@media(max-width:600px) {
+  .page-frame.about-page { padding:62px 16px 10px; gap:5px; }
+  .about-page .page-heading { margin:0 0 6px; }
+  .about-page .page-heading h1 { font-size:clamp(30px,9vw,42px); }
+  .about-page .about-slide { grid-template-columns:1fr; align-content:center; gap:7px; }
+  .about-page .about-photo { height:min(22dvh,170px); }
+  .about-page .about-slide h2 { font-size:clamp(21px,5.8vw,26px); margin:0 0 4px; }
+  .about-page .about-slide p { font-size:clamp(11px,3.1vw,13px); line-height:1.2; margin:4px 0; }
+  .about-page .home-return { margin-top:4px; }
+}
