@@ -8,6 +8,7 @@ import VisualItem from '../components/VisualItem.astro';
 import DeckViewer from '../components/DeckViewer.astro';
 import LogoTV from '../components/LogoTV.astro';
 import AlterAlbum from '../components/AlterAlbum.astro';
+import AboutPhotoPile from '../components/AboutPhotoPile.astro';
 
 export function getStaticPaths() {
   return ['work','mix','about','alter-ego'].map(page=>({params:{page},props:{page}}));
@@ -43,11 +44,12 @@ const { page } = Astro.props;
   </Paged>}
   {page === 'about' && <Paged title="About" eyebrow="04 / Introduction" className="about-page">
     <section class="slide about-slide">
-      <div class="about-photo"><img src={withBase("/about-portrait.jpeg")} alt="Shrishti Mishra in a cream jacket, monochrome" /></div>
+      <AboutPhotoPile />
       <div><h2>Brand and content, with presence.</h2><p>Strategy underneath, personality on top.</p>
-      <p>I mine founders' brains for the story they haven't told properly yet, then turn it into launches, campaigns and content people actually feel.</p>
-      <p>Working since 16, still curious about every room I walk into. Strategist, creative director, scripter, model, on-ground problem solver, sometimes all before lunch.</p>
-      <p>I don't observe culture from a desk. I live in it, learn from it, and bring it back to the work with care.</p>
+      <p>Working since 16, curiosity first, plan later. Shoots, launches and late-night edits turned me into strategist, creative director, scripter and model, sometimes all before lunch.</p>
+      <p>I mine founders' brains for the untold story, then build campaigns people actually feel. Culture isn't research for me, I live in it.</p>
+      <p>Entrepreneurially driven, certified in digital marketing, communications and project management. Instinct, backed by craft.</p>
+      <p>Work bee in the morning, party buzz by night. Both at full volume.</p>
       <p>What you aren't changing, you're choosing.<br />I help brands choose intentionally.</p></div>
     </section>
 

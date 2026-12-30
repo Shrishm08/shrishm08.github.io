@@ -1,0 +1,97 @@
+---
+import { withBase } from '../lib/paths';
+
+const photos = [
+  { src: '/about-portrait.jpeg', alt: 'Shrishti Mishra in a cream jacket, monochrome', ratio: '0.67', size: 'portrait' },
+  { src: '/about-childhood-snow.png', alt: 'Shrishti as a child with her father in the snow', ratio: '1', size: 'snow' },
+  { src: '/about-childhood-garden.png', alt: 'Shrishti as a child in a garden at night', ratio: '0.75', size: 'garden' },
+  { src: '/about-cat-closeup.png', alt: 'Close-up portrait of a cat', ratio: '1', size: 'cat' },
+];
+---
+
+<div class="about-photo-pile" data-photo-pile>
+  <button class="photo-pile-control" type="button" data-photo-pile-flip aria-label="Photo 1 of 4: Shrishti Mishra in a cream jacket, monochrome">
+    <span class="photo-pile-deck" aria-hidden="true">
+      {photos.map((photo) => <span class={`photo-pile-card photo-pile-card--${photo.size}`} data-photo-alt={photo.alt} style={`--photo-ratio:${photo.ratio}`}>
+        <img src={withBase(photo.src)} alt="" draggable="false" />
+      </span>)}
+    </span>
+  </button>
+  <div class="photo-pile-meta">
+    <span class="photo-pile-hint">tap to flip →</span>
+    <span class="photo-pile-counter" data-photo-pile-count aria-live="polite">1/4</span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-photo-pile]').forEach((pile) => {
+    const control = pile.querySelector<HTMLButtonElement>('[data-photo-pile-flip]');
+    const deck = pile.querySelector<HTMLElement>('.photo-pile-deck');
+    const counter = pile.querySelector<HTMLElement>('[data-photo-pile-count]');
+    if (!control || !deck || !counter) return;
+
+    let busy = false;
+    let index = 0;
+    let startX = 0;
+    let startedOnCard = false;
+    let suppressClick = false;
+
+    const cards = () => Array.from(deck.querySelectorAll<HTMLElement>('.photo-pile-card'));
+    const update = () => {
+      const items = cards();
+      items.forEach((card, index) => {
+        card.style.setProperty('--pile-depth', String(items.length - index));
+        card.classList.toggle('is-top', index === 0);
+      });
+      counter.textContent = `${index + 1}/${items.length}`;
+      control.setAttribute('aria-label', `Flip photo: ${items[0]?.dataset.photoAlt || 'photo'}; ${items.length} photos in the stack`);
+    };
+
+    const flip = () => {
+      if (busy) return;
+      const top = cards()[0];
+      if (!top) return;
+      busy = true;
+      top.classList.add('is-leaving');
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        top.removeEventListener('transitionend', finish);
+        deck.append(top);
+        top.classList.remove('is-leaving');
+        index = (index + 1) % cards().length;
+        update();
+        busy = false;
+      };
+      top.addEventListener('transitionend', finish, { once: true });
+      window.setTimeout(finish, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 220 : 680);
+    };
+
+    control.addEventListener('click', (event) => {
+      if (suppressClick) { suppressClick = false; return; }
+      const target = event.target;
+      if (event.detail > 0 && !(target instanceof Element && target.closest('.photo-pile-card'))) return;
+      flip();
+    });
+    control.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        flip();
+      }
+    });
+    control.addEventListener('pointerdown', (event) => {
+      startX = event.clientX;
+      startedOnCard = event.target instanceof Element && Boolean(event.target.closest('.photo-pile-card'));
+    });
+    control.addEventListener('pointerup', (event) => {
+      if (startedOnCard && Math.abs(event.clientX - startX) > 40) {
+        suppressClick = true;
+        flip();
+        window.setTimeout(() => { suppressClick = false; }, 700);
+      }
+      startedOnCard = false;
+    });
+    update();
+  });
+</script>
